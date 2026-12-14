@@ -1,0 +1,90 @@
+===========================================================
+  COMO ABRIR TU LABORATORIO (MiBankLab)
+===========================================================
+
+Carpeta del laboratorio:
+  C:\Users\ester\Documents\JUICESHOP\CWAST\MiLab
+
+
+-----------------------------------------------------------
+PASO 1 — Abrir PowerShell
+-----------------------------------------------------------
+  - Presiona la tecla Windows, escribe "PowerShell" y abrelo.
+
+
+-----------------------------------------------------------
+PASO 2 — Arrancar el laboratorio
+-----------------------------------------------------------
+  Copia y pega esta linea (es UNA sola) y presiona Enter:
+
+  cd C:\Users\ester\Documents\JUICESHOP\CWAST\MiLab; .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
+
+  Cuando veas un mensaje como:
+      Uvicorn running on http://127.0.0.1:8001
+  significa que ya esta encendido. DEJA esa ventana abierta.
+
+
+-----------------------------------------------------------
+PASO 3 — Abrir en el navegador
+-----------------------------------------------------------
+  Abre Chrome (o el que uses) y entra a:
+
+      http://localhost:8001/
+
+  Inicia sesion con:
+      usuario:     alice
+      contrasena:  alice123
+
+  (otros usuarios: bob/bob123, analyst/analyst123, support/support123)
+
+
+-----------------------------------------------------------
+PASO 4 — Resolver los retos
+-----------------------------------------------------------
+  - Presiona F12 para abrir DevTools (la consola).
+  - Tu token esta en:  localStorage.dfx_token
+  - Los comandos de tu "Guia de Estudio" funcionan aqui igual.
+  - La lista de los 16 retos y como descifrar esta en el
+    archivo README.md de esta misma carpeta.
+  - Valida tus flags en:  http://localhost:8001/submit-flag
+
+
+-----------------------------------------------------------
+PASO 5 — Apagar el laboratorio
+-----------------------------------------------------------
+  - Ve a la ventana de PowerShell y presiona:  Ctrl + C
+  - O simplemente cierra esa ventana.
+
+
+===========================================================
+  SI ALGO FALLA
+===========================================================
+
+1) "No se reconoce python" o falta el entorno .venv:
+   Entra a la carpeta y vuelve a crearlo (una sola vez):
+
+   cd C:\Users\ester\Documents\JUICESHOP\CWAST\MiLab
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+   Luego repite el PASO 2.
+
+2) "El puerto 8001 esta ocupado":
+   Cambia 8001 por otro numero, por ejemplo 8002, en el
+   comando del PASO 2, y abre http://localhost:8002/
+
+
+===========================================================
+  PONERLE TU MARCA (opcional) — que las flags salgan G04
+===========================================================
+  En vez del comando del PASO 2, usa este (cambia los valores
+  si quieres), en UNA sola linea:
+
+  cd C:\Users\ester\Documents\JUICESHOP\CWAST\MiLab; $env:LAB_GROUP="G04"; $env:LAB_BRAND="DendroPractica"; $env:LAB_KEY="8b47e5babf52"; .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
+
+  Asi las flags salen como  FLAG{G04_...}  y usa tu nombre.
+
+===========================================================
+  Hecho con fines educativos. Solo para tu PC. No lo subas
+  a internet: es vulnerable a proposito.
+===========================================================

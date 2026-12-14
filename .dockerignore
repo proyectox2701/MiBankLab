@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+tests/
+docs/
+*.md
+COMO-ABRIR.txt
+requirements-dev.txt
